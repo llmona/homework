@@ -276,7 +276,7 @@ class Visitor:
         self.timer = random.uniform(2, 5)
 
     def update(self, dt, multiplier):
-        self.money += dt * 1.2 * multiplier
+        self.money += dt * 0.85 * multiplier
         self.timer -= dt
 
         if self.timer <= 0:
@@ -314,70 +314,105 @@ SHOP_ITEMS = {
     "rabbit_meat": {
         "name": "Мясо кролика",
         "description": "Уменьшает голод льва на 35",
-        "price": 25,
+        "price": 40,
         "category": "Еда"
     },
     "cow_meat": {
         "name": "Мясо коровы",
         "description": "Уменьшает голод льва на 45",
-        "price": 60,
+        "price": 95,
         "category": "Еда"
     },
     "water_bucket": {
         "name": "Ведро воды",
         "description": "Уменьшает жажду льва на 55",
-        "price": 10,
+        "price": 25,
         "category": "Еда"
     },
     "bench": {
         "name": "Скамейка",
         "description": "Повышает доход посетителей",
-        "price": 75,
+        "price": 180,
         "category": "Декор"
     },
     "tree": {
         "name": "Дерево",
         "description": "Повышает комфорт и привлекательность",
-        "price": 50,
+        "price": 140,
         "category": "Декор"
     },
     "fountain": {
         "name": "Фонтан",
         "description": "Украшает территорию и повышает комфорт",
-        "price": 100,
+        "price": 300,
         "category": "Декор"
     },
     "flowers": {
         "name": "Цветочная клумба",
         "description": "Привлекает новых посетителей",
-        "price": 150,
+        "price": 260,
         "category": "Декор"
     },
     "bin": {
         "name": "Урна",
         "description": "Повышает комфорт территории",
-        "price": 80,
+        "price": 150,
         "category": "Декор"
     },
     "ticket_office": {
         "name": "Касса",
         "description": "Приносит дополнительный доход",
-        "price": 350,
+        "price": 750,
         "category": "Бизнес"
     },
     "advertising": {
         "name": "Реклама",
         "description": "Привлекает посетителей",
-        "price": 250,
+        "price": 600,
         "category": "Бизнес"
     },
     "caretaker": {
         "name": "Смотритель",
         "description": "Помогает поддерживать льва",
-        "price": 500,
+        "price": 1200,
         "category": "Персонал"
-    }
+    },
+    "lamp": {"name": "Фонарный столб", "description": "+4% к привлекательности зоопарка", "price": 220, "category": "Декор"},
+    "statue": {"name": "Садовая статуя", "description": "+5% к доходу посетителей", "price": 450, "category": "Декор"},
+    "gazebo": {"name": "Беседка", "description": "+8% к доходу посетителей", "price": 850, "category": "Декор"},
+    "playground": {"name": "Детская площадка", "description": "Привлекает больше семей", "price": 1100, "category": "Декор"},
+    "sign": {"name": "Информационный стенд", "description": "Повышает интерес посетителей", "price": 300, "category": "Декор"},
+    "pond": {"name": "Маленький пруд", "description": "Повышает комфорт территории", "price": 650, "category": "Декор"},
+    "rose_garden": {"name": "Розарий", "description": "Красивый сад для посетителей", "price": 900, "category": "Декор"},
+    "sculpture": {"name": "Скульптурная композиция", "description": "Заметно повышает престиж", "price": 1500, "category": "Декор"},
+    "lighting": {"name": "Подсветка дорожек", "description": "Повышает вечернюю привлекательность", "price": 1250, "category": "Декор"},
+    "premium_food": {"name": "Премиальный корм", "description": "Сильно уменьшает голод льва", "price": 180, "category": "Еда"},
+    "fish": {"name": "Свежая рыба", "description": "Уменьшает голод льва на 30", "price": 95, "category": "Еда"},
+    "vitamins": {"name": "Витаминный комплекс", "description": "Восстанавливает здоровье льва", "price": 240, "category": "Еда"},
+    "large_water": {"name": "Большая бутыль воды", "description": "Уменьшает жажду льва на 85", "price": 65, "category": "Еда"},
+    "cafe": {"name": "Кафе", "description": "+15% к доходу посетителей", "price": 2200, "category": "Бизнес"},
+    "souvenir_shop": {"name": "Сувенирная лавка", "description": "Приносит дополнительный доход", "price": 1800, "category": "Бизнес"},
+    "food_stall": {"name": "Точка с едой", "description": "Увеличивает траты посетителей", "price": 1400, "category": "Бизнес"},
+    "parking": {"name": "Автостоянка", "description": "Привлекает новых посетителей", "price": 2600, "category": "Бизнес"},
+    "vip_tickets": {"name": "VIP-билеты", "description": "Увеличивают доход касс", "price": 3200, "category": "Бизнес"},
+    "guided_tours": {"name": "Экскурсионная программа", "description": "Повышает доход и популярность", "price": 2100, "category": "Бизнес"},
+    "online_ads": {"name": "Интернет-реклама", "description": "Регулярно приводит посетителей", "price": 1700, "category": "Бизнес"},
+    "veterinarian": {"name": "Ветеринар", "description": "Постепенно восстанавливает здоровье льва", "price": 1900, "category": "Персонал"},
+    "cleaners": {"name": "Команда уборщиков", "description": "Повышает комфорт и престиж", "price": 1300, "category": "Персонал"},
+    "guides": {"name": "Экскурсоводы", "description": "Повышают доход посетителей", "price": 1600, "category": "Персонал"},
+    "security": {"name": "Охрана", "description": "Снижает ежедневные расходы на порядок", "price": 1450, "category": "Персонал"},
+    "marketing": {"name": "Маркетолог", "description": "Увеличивает поток посетителей", "price": 2300, "category": "Персонал"},
+    "manager": {"name": "Управляющий", "description": "Повышает эффективность зоопарка", "price": 4200, "category": "Персонал"}
 }
+
+
+# ============================================================
+# ИСКЛЮЧЕНИЕ: НУЛЕВОЙ БАЛАНС
+# ============================================================
+
+class BalanceDepleted(Exception):
+    """Сигнализирует, что баланс зоопарка достиг нуля или ушёл в минус."""
+    pass
 
 
 # ============================================================
@@ -427,10 +462,8 @@ class Zoo:
         self.cow_respawn = 0.0
 
         self.visitors = [
-            Visitor(150, 550),
-            Visitor(400, 600),
-            Visitor(650, 450),
-            Visitor(300, 500)
+            Visitor(220, 550),
+            Visitor(600, 500)
         ]
 
         self.fountain = False
@@ -445,6 +478,9 @@ class Zoo:
         self.ticket_office = 0
         self.advertising = 0
         self.caretaker = 0
+        self.upgrades = {}
+        self.bankrupt_popup = False
+        self.bankruptcy_warning_shown = False
 
         self.visitor_spawn_timer = 0
 
@@ -567,6 +603,17 @@ class Zoo:
             self.notify("Смотритель уже нанят!")
             return
 
+        limits = {"lamp": 8, "statue": 3, "gazebo": 2, "playground": 1,
+                  "sign": 4, "pond": 2, "rose_garden": 2, "sculpture": 1,
+                  "lighting": 2, "cafe": 2, "souvenir_shop": 3,
+                  "food_stall": 3, "parking": 1, "vip_tickets": 3,
+                  "guided_tours": 3, "online_ads": 5, "veterinarian": 1,
+                  "cleaners": 3, "guides": 5, "security": 1,
+                  "marketing": 2, "manager": 1}
+        if item_id in limits and self.upgrades.get(item_id, 0) >= limits[item_id]:
+            self.notify("Достигнут лимит этой покупки!")
+            return
+
         if item_id in ("tree", "bench", "flowers", "bin"):
             if not self.has_building_space(item_id):
                 self.notify("Для этой постройки нет места!")
@@ -589,10 +636,24 @@ class Zoo:
 
         elif item_id == "advertising":
             self.advertising += 1
-            self.spawn_visitors(2)
+            self.spawn_visitors(1)
 
         elif item_id == "caretaker":
             self.caretaker = 1
+
+        elif item_id == "premium_food":
+            self.lion.hunger = clamp(self.lion.hunger - 65)
+            self.lion.health = clamp(self.lion.health + 8)
+        elif item_id == "fish":
+            self.lion.hunger = clamp(self.lion.hunger - 30)
+            self.lion.health = clamp(self.lion.health + 3)
+        elif item_id == "vitamins":
+            self.lion.health = clamp(self.lion.health + 35)
+            self.lion.happiness = clamp(self.lion.happiness + 10)
+        elif item_id == "large_water":
+            self.lion.thirst = clamp(self.lion.thirst - 85)
+        else:
+            self.upgrades[item_id] = self.upgrades.get(item_id, 0) + 1
 
     def has_building_space(self, item_id):
         positions = {
@@ -711,7 +772,7 @@ class Zoo:
         surface.set_clip(clip_rect)
 
         for index, (item_id, item) in enumerate(visible):
-            y = 210 + index * 78 - self.shop_scroll
+            y = 210 + index * 74 - self.shop_scroll
 
             if y < 195 or y > 650:
                 continue
@@ -751,7 +812,7 @@ class Zoo:
         )
 
         # Индикатор прокрутки
-        total_height = len(visible) * 78
+        total_height = len(visible) * 74
         if total_height > 430:
             track = pygame.Rect(1030, 210, 7, 420)
             rounded_rect(surface, DARK, track, 4)
@@ -789,7 +850,7 @@ class Zoo:
         for index, (item_id, item) in enumerate(
             self.visible_shop_items()
         ):
-            y = 210 + index * 78 - self.shop_scroll
+            y = 210 + index * 74 - self.shop_scroll
             buy_rect = pygame.Rect(900, y + 14, 110, 40)
 
             if buy_rect.collidepoint(position):
@@ -887,13 +948,20 @@ class Zoo:
             0.025 * len(self.trees)
             + 0.035 * self.aviary_level
             + (0.04 if self.fountain else 0)
+            + self.upgrades.get("pond", 0) * 0.025
+            + self.upgrades.get("rose_garden", 0) * 0.035
+            + self.upgrades.get("cleaners", 0) * 0.025
         )
 
         self.lion.update(
             dt,
             comfort=comfort,
-            caretaker=bool(self.caretaker)
+            caretaker=bool(self.caretaker or self.upgrades.get("veterinarian", 0))
         )
+        if self.upgrades.get("veterinarian", 0):
+            self.lion.health = clamp(self.lion.health + 0.12 * dt)
+        if self.upgrades.get("cleaners", 0):
+            self.lion.happiness = clamp(self.lion.happiness + 0.04 * self.upgrades["cleaners"] * dt)
 
         if self.lion.health <= 0:
             self.lion.health = 1
@@ -911,6 +979,15 @@ class Zoo:
             + self.aviary_level * 0.05
             + self.ticket_office * 0.12
             + self.advertising * 0.06
+            + self.upgrades.get("statue", 0) * 0.05
+            + self.upgrades.get("gazebo", 0) * 0.08
+            + self.upgrades.get("cafe", 0) * 0.15
+            + self.upgrades.get("souvenir_shop", 0) * 0.10
+            + self.upgrades.get("food_stall", 0) * 0.09
+            + self.upgrades.get("vip_tickets", 0) * 0.12
+            + self.upgrades.get("guided_tours", 0) * 0.10
+            + self.upgrades.get("guides", 0) * 0.07
+            + self.upgrades.get("manager", 0) * 0.20
         )
 
     def collect_money(self):
@@ -931,7 +1008,7 @@ class Zoo:
 
     def spawn_visitors(self, amount):
         for _ in range(amount):
-            if len(self.visitors) < 35:
+            if len(self.visitors) < 18:
                 self.visitors.append(
                     Visitor(
                         random.randint(80, 760),
@@ -949,19 +1026,35 @@ class Zoo:
             len(self.flowerbeds) * 0.15
             + self.advertising * 0.3
             + self.ticket_office * 0.05
+            + self.upgrades.get("playground", 0) * 0.35
+            + self.upgrades.get("parking", 0) * 0.25
+            + self.upgrades.get("online_ads", 0) * 0.18
+            + self.upgrades.get("marketing", 0) * 0.25
+            + self.upgrades.get("sign", 0) * 0.04
+            + self.upgrades.get("lamp", 0) * 0.04
+            + self.upgrades.get("pond", 0) * 0.08
+            + self.upgrades.get("rose_garden", 0) * 0.12
+            + self.upgrades.get("sculpture", 0) * 0.15
+            + self.upgrades.get("lighting", 0) * 0.10
         )
 
         self.visitor_spawn_timer += dt
-        spawn_delay = max(8, 24 - attraction * 4)
+        spawn_delay = max(18, 38 - attraction * 3)
 
         if self.visitor_spawn_timer >= spawn_delay:
             self.visitor_spawn_timer = 0
 
-            if len(self.visitors) < 25:
+            if len(self.visitors) < 12:
                 self.spawn_visitors(1)
 
-        if self.ticket_office:
-            passive = self.ticket_office * 0.65 * dt
+        passive_rate = (self.ticket_office * 0.65
+                        + self.upgrades.get("souvenir_shop", 0) * 0.45
+                        + self.upgrades.get("cafe", 0) * 0.55
+                        + self.upgrades.get("food_stall", 0) * 0.35
+                        + self.upgrades.get("vip_tickets", 0) * 0.40
+                        + self.upgrades.get("manager", 0) * 0.50)
+        if passive_rate:
+            passive = passive_rate * dt
             self.money += passive
             self.income += passive
             self.daily_income += passive
@@ -1000,7 +1093,7 @@ class Zoo:
     def new_day(self):
         self.day += 1
 
-        tax = 10 + self.ticket_office * 3 + self.caretaker * 12
+        tax = max(3, 18 + self.ticket_office * 5 + self.caretaker * 18 - self.upgrades.get("security", 0) * 7)
         self.money -= tax
         self.expenses += tax
         self.daily_expenses += tax
@@ -1037,7 +1130,7 @@ class Zoo:
                 self.notify("Корова вернулась в зоопарк!")
 
     def update(self, dt):
-        if self.paused or self.shop_open:
+        if self.paused or self.shop_open or self.bankrupt_popup:
             return
 
         dt *= self.speed
@@ -1053,6 +1146,11 @@ class Zoo:
         while self.day_progress >= DAY_LENGTH:
             self.day_progress -= DAY_LENGTH
             self.new_day()
+
+        if self.money > 0:
+            self.bankruptcy_warning_shown = False
+        elif not self.bankruptcy_warning_shown:
+            raise BalanceDepleted("Баланс зоопарка достиг нуля")
 
     # --------------------------------------------------------
     # СОХРАНЕНИЕ
@@ -1083,6 +1181,7 @@ class Zoo:
             "ticket_office": self.ticket_office,
             "advertising": self.advertising,
             "caretaker": self.caretaker,
+            "upgrades": self.upgrades,
             "visitors": [
                 {
                     "x": v.x,
@@ -1145,7 +1244,7 @@ class Zoo:
             if saved_visitors:
                 self.visitors = []
 
-                for visitor_data in saved_visitors:
+                for visitor_data in saved_visitors[:12]:
                     visitor = Visitor(
                         visitor_data["x"],
                         visitor_data["y"]
@@ -1533,7 +1632,18 @@ class Zoo:
         if self.shop_open:
             self.draw_shop(surface)
 
-        if self.paused and not self.shop_open:
+        if self.bankrupt_popup:
+            surface.blit(PAUSE_OVERLAY, (0, 0))
+            popup = pygame.Rect(365, 285, 505, 220)
+            rounded_rect(surface, PANEL, popup, 18, GOLD)
+            centered_text(surface, "БАЛАНС ИСЧЕРПАН", pygame.Rect(385, 310, 465, 48), TITLE, GOLD)
+            centered_text(surface, "На счету зоопарка 0 рублей или меньше.", pygame.Rect(390, 370, 455, 30), FONT)
+            centered_text(surface, "Соберите доход или сократите расходы.", pygame.Rect(390, 405, 455, 28), SMALL, MUTED)
+            ok_rect = pygame.Rect(535, 445, 165, 42)
+            rounded_rect(surface, (75, 125, 85), ok_rect, 9, BORDER)
+            centered_text(surface, "ПОНЯТНО", ok_rect, FONT)
+
+        if self.paused and not self.shop_open and not self.bankrupt_popup:
             surface.blit(PAUSE_OVERLAY, (0, 0))
 
             pause_rect = pygame.Rect(470, 340, 295, 100)
@@ -1569,6 +1679,12 @@ def main():
                 running = False
 
             elif event.type == pygame.KEYDOWN:
+                if zoo.bankrupt_popup:
+                    if event.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_ESCAPE):
+                        zoo.bankrupt_popup = False
+                        zoo.paused = False
+                    continue
+
                 if event.key == pygame.K_ESCAPE:
                     if zoo.shop_open:
                         zoo.shop_open = False
@@ -1604,7 +1720,11 @@ def main():
                 event.type == pygame.MOUSEBUTTONDOWN
                 and event.button == 1
             ):
-                if zoo.shop_open:
+                if zoo.bankrupt_popup:
+                    if pygame.Rect(535, 445, 165, 42).collidepoint(event.pos):
+                        zoo.bankrupt_popup = False
+                        zoo.paused = False
+                elif zoo.shop_open:
                     zoo.handle_shop_click(event.pos)
                 elif not zoo.paused:
                     for button in zoo.buttons:
@@ -1657,7 +1777,14 @@ def main():
         zoo.player_x = clamp(zoo.player_x, 45, 790)
         zoo.player_y = clamp(zoo.player_y, 145, 650)
 
-        zoo.update(dt)
+        try:
+            zoo.update(dt)
+        except BalanceDepleted:
+            zoo.bankrupt_popup = True
+            zoo.bankruptcy_warning_shown = True
+            zoo.paused = True
+            zoo.notify("Баланс исчерпан!")
+
         zoo.draw(screen)
 
         pygame.display.flip()
